@@ -1,5 +1,9 @@
 # lllama — CPU LLM Inference Engine (Llama2) in LisaacΩ
 
+> [!IMPORTANT]
+> **Fair comparison with Rust (2026-12-12).** The earlier figures here (5.2x faster than Rust (Rust port had no AVX2/FMA)) did not use the same algorithm and tuning on both sides. A Rust port with the same kernel, threads and SIMD gives: Lisaac 1879 ms vs Rust 2047 ms (median of 10 interleaved runs), i.e. **a tie (within ±10 %)**. Note that the hot path of this project is C written inline in the Lisaac file.
+> Details: https://github.com/je-tu-il/lisaac-vs-rust-honest-benchmark
+
 **lllama** runs Llama2 Transformer models (`stories15M.bin` / `llama2.c` format) on CPU at **301.8 tokens/sec** using **LisaacΩ** with AVX2 + FMA vectorization and `-hyper_boost -march=native -ffast-math`.
 
 ---
@@ -9,7 +13,7 @@
 ```text
 Throughput (Tokens/sec) — Higher is better
 ──────────────────────────────────────────────────────────────────────
-lllama (LisaacΩ AVX2+FMA)   ████████████████████████████████████  301.8 tok/s (662.6 ms)  [5.2x vs Rust!]
+lllama (LisaacΩ AVX2+FMA)   ████████████████████████████████████  301.8 tok/s (662.6 ms)  [old claim, see note above]
 Rust 1.99 (-O3 native)      ███████                                58.2 tok/s (3,434 ms)
 ```
 
